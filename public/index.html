@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💪 Gym Tracker</title>
+    <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💪 Gym Tracker</h1>
+            <p class="subtitle">Suivi de tes séances</p>
+        </header>
+
+        <!-- Vue: Liste des machines -->
+        <div id="machines-view" class="view active">
+            <div class="add-machine">
+                <input type="text" id="new-machine-name" placeholder="Nouvelle machine...">
+                <button onclick="addMachine()">+ Ajouter</button>
+            </div>
+            <div id="machines-list" class="machines-list">
+                <!-- Machines générées dynamiquement -->
+            </div>
+        </div>
+
+        <!-- Vue: Détail d'une machine -->
+        <div id="machine-detail-view" class="view">
+            <button class="back-btn" onclick="showMachines()">← Retour</button>
+            <h2 id="machine-name"></h2>
+            
+            <div class="action-buttons">
+                <button class="stats-btn" onclick="showStats()">📈 Stats</button>
+                <button class="delete-btn" onclick="deleteCurrentMachine()">🗑️ Supprimer</button>
+            </div>
+            
+            <div class="current-session">
+                <h3>📝 Séance du <span id="current-date"></span></h3>
+                <div id="sets-container">
+                    <!-- Séries ajoutées dynamiquement -->
+                </div>
+                <button class="add-set-btn" onclick="addSet()">+ Ajouter une série</button>
+                <button class="save-btn" onclick="saveSession()">💾 Sauvegarder la séance</button>
+            </div>
+
+            <div class="history">
+                <h3>📊 Historique</h3>
+                <div id="history-list">
+                    <!-- Historique généré dynamiquement -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Vue: Statistiques -->
+        <div id="stats-view" class="view">
+            <button class="back-btn" onclick="showMachineDetail(currentMachine)">← Retour</button>
+            <h2 id="stats-machine-name"></h2>
+            
+            <div class="stats-summary">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-sessions">0</div>
+                    <div class="stat-label">Séances</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-sets">0</div>
+                    <div class="stat-label">Séries</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-max">0</div>
+                    <div class="stat-label">Max (kg)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-avg">0</div>
+                    <div class="stat-label">Moyenne (kg)</div>
+                </div>
+            </div>
+            
+            <div class="progression">
+                <h3>📈 Progression</h3>
+                <div id="progression-chart">
+                    <!-- Graphique généré dynamiquement -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=3"></script>
+</body>
+</html>
